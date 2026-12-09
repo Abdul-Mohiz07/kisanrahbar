@@ -1,0 +1,69 @@
+import { motion, useInView } from 'framer-motion'
+import { useRef } from 'react'
+
+const members = [
+  { name: 'Abdul Mohiz', role: 'Role to be announced' },
+  { name: 'Aal e Ali Shah', role: 'Role to be announced' },
+  { name: 'Ahmad Huzaifa Malik', role: 'Role to be announced' },
+]
+
+function initials(name: string) {
+  return name
+    .split(' ')
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join('')
+}
+
+export default function Team() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.2 })
+
+  return (
+    <section id="team" className="relative bg-white py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="text-sm font-semibold uppercase tracking-widest text-agri">
+            Team
+          </span>
+          <h2 className="mt-3 font-display text-4xl font-bold text-ink md:text-5xl">
+            The Team Behind KisanRahbar
+          </h2>
+          <p className="mt-4 text-muted">
+            Built by passionate Data Science students who believe technology and artificial
+            intelligence can contribute to a smarter agricultural future for Pakistan.
+          </p>
+        </div>
+
+        <div ref={ref} className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {members.map((m, i) => (
+            <motion.div
+              key={m.name}
+              initial={{ opacity: 0, y: 40 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: i * 0.15, duration: 0.6 }}
+              whileHover={{ y: -8, rotateX: 4, rotateY: -4 }}
+              style={{ transformStyle: 'preserve-3d', perspective: 1000 }}
+              className="group rounded-2xl border border-forest/10 bg-cream p-8 text-center shadow-sm transition hover:shadow-xl"
+            >
+              <div className="mx-auto flex h-32 w-32 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-forest to-agri text-3xl font-bold text-white shadow-lg">
+                <motion.span
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={inView ? { opacity: 1, scale: 1 } : {}}
+                  transition={{ delay: 0.4 + i * 0.15 }}
+                >
+                  {initials(m.name)}
+                </motion.span>
+              </div>
+              <h3 className="mt-6 font-display text-xl font-bold text-ink">{m.name}</h3>
+              <p className="mt-1 text-sm font-medium text-agri">{m.role}</p>
+              <p className="mt-3 text-xs text-muted">
+                Profile photo and additional details to be added.
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
