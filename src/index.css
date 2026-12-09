@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #194D32;
+  --color-agri: #3F8050;
+  --color-fresh: #85A96B;
+  --color-cream: #F7F5EB;
+  --color-gold: #D7AC58;
+  --color-ink: #1E3025;
+  --color-muted: #788579;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #F7F5EB;
+  color: #1E3025;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes wheatDrift {
+  0% { transform: translate(0,0) rotate(0deg); opacity: .6; }
+  50% { transform: translate(20px,-40px) rotate(8deg); opacity: 1; }
+  100% { transform: translate(40px,-80px) rotate(16deg); opacity: 0; }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63,128,80,.35); }
+  50% { box-shadow: 0 0 0 14px rgba(63,128,80,0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.font-display { font-family: var(--font-display); }
+.font-urdu { font-family: var(--font-urdu); }
+
+.glass {
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+.text-balance { text-wrap: balance; }
