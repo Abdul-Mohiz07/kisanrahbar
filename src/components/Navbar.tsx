@@ -15,6 +15,26 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [pendingScroll, setPendingScroll] = useState<string | null>(null)
+
+  const handleNavClick = (href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    setPendingScroll(href)
+    setOpen(false)
+  }
+
+  const handleMenuExitComplete = () => {
+    if (!pendingScroll) return
+    const href = pendingScroll
+    const el = document.querySelector(href)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    if (window.location.hash !== href) {
+      window.history.replaceState(null, '', href)
+    }
+    setPendingScroll(null)
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -63,7 +83,7 @@ export default function Navbar() {
           </svg>
         </button>
       </nav>
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={handleMenuExitComplete}>
         {open && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
@@ -76,7 +96,7 @@ export default function Navbar() {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                    onClick={handleNavClick(l.href)}
                     className="block text-white/90 hover:text-gold"
                   >
                     {l.label}
@@ -86,7 +106,7 @@ export default function Navbar() {
               <li>
                 <a
                   href="#features"
-                  onClick={() => setOpen(false)}
+                  onClick={handleNavClick('#features')}
                   className="inline-block rounded-full bg-gold px-5 py-2 text-sm font-semibold text-forest"
                 >
                   Explore KisanRahbar
