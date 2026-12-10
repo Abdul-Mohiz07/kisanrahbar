@@ -77,9 +77,7 @@ export default function Team() {
               <h3 className="mt-6 font-display text-xl font-bold text-ink">{m.name}</h3>
               <p className="mt-1 text-sm font-medium text-agri">{m.role}</p>
               {!m.photo && (
-                <p className="mt-3 text-xs text-muted">
-                  Profile photo and additional details to be added.
-                </p>
+                <p className="mt-3 text-xs text-muted">Photo to be added.</p>
               )}
             </motion.div>
           ))}
