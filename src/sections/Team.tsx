@@ -10,7 +10,7 @@ const role = 'Data Science Undergraduate, PAF-IAST'
 
 const supervisor: Person = {
   name: 'Dr Ihtisham',
-  role: 'Supervisor, PAF-IAST',
+  role: 'Project Supervisor',
   photo: '/team/dr-ihtisham.jpg',
 }
 
