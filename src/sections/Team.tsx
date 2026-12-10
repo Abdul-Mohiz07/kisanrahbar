@@ -7,11 +7,19 @@ type Member = {
   photo?: string
 }
 
+const role = 'Data Science undergraduates, PAF-IAST'
+
 const members: Member[] = [
-  { name: 'Abdul Mohiz', role: 'Role to be announced', photo: '/team/abdul-mohiz.jpg' },
-  { name: 'Aal e Ali Shah', role: 'Role to be announced', photo: '/team/aaleali-shah.jpg' },
-  { name: 'Ahmad Huzaifa Malik', role: 'Role to be announced' },
+  { name: 'Abdul Mohiz', role, photo: '/team/abdul-mohiz.jpg' },
+  { name: 'Aal e Ali Shah', role, photo: '/team/aaleali-shah.jpg' },
+  { name: 'Ahmad Huzaifa Malik', role },
 ]
+
+const supervisor: Member = {
+  name: 'Dr Ihtisham',
+  role: 'Supervisor, PAF-IAST',
+  photo: '/team/dr-ihtisham.jpg',
+}
 
 function initials(name: string) {
   return name
@@ -82,6 +90,39 @@ export default function Team() {
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.5, duration: 0.6 }}
+          className="mt-12 flex items-center justify-center gap-6 border-t border-forest/10 pt-10 text-left"
+        >
+          <div className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-forest to-agri text-2xl font-bold text-white shadow-lg">
+            <span>{initials(supervisor.name)}</span>
+            {supervisor.photo && (
+              <img
+                src={supervisor.photo}
+                alt={`Portrait of ${supervisor.name}`}
+                width={320}
+                height={320}
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none'
+                }}
+                className="absolute inset-0 h-full w-full object-cover object-top"
+              />
+            )}
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-agri">
+              Supervisor
+            </p>
+            <h3 className="mt-1 font-display text-2xl font-bold text-ink">
+              {supervisor.name}
+            </h3>
+            <p className="mt-1 text-sm text-muted">{supervisor.role}</p>
+          </div>
+        </motion.div>
       </div>
     </section>
   )
