@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { useLang } from '../i18n/LanguageContext'
 
-const photos = ['/team/abdul-mohiz.jpg', '/team/aaleali-shah.jpg', undefined]
+const photos = ['/team/abdul-mohiz.jpg', '/team/aaleali-shah.jpg', '/team/ahmad-huzaifa.jpg']
 const supervisorPhoto = '/team/dr-ihtisham.jpg'
 
 function initials(name: string) {
