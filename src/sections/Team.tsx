@@ -1,8 +1,14 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 
-const members = [
-  { name: 'Abdul Mohiz', role: 'Role to be announced' },
+type Member = {
+  name: string
+  role: string
+  photo?: string
+}
+
+const members: Member[] = [
+  { name: 'Abdul Mohiz', role: 'Role to be announced', photo: '/team/abdul-mohiz.jpg' },
   { name: 'Aal e Ali Shah', role: 'Role to be announced' },
   { name: 'Ahmad Huzaifa Malik', role: 'Role to be announced' },
 ]
@@ -46,7 +52,7 @@ export default function Team() {
               style={{ transformStyle: 'preserve-3d', perspective: 1000 }}
               className="group rounded-2xl border border-forest/10 bg-cream p-8 text-center shadow-sm transition hover:shadow-xl"
             >
-              <div className="mx-auto flex h-32 w-32 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-forest to-agri text-3xl font-bold text-white shadow-lg">
+              <div className="relative mx-auto flex h-32 w-32 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-forest to-agri text-3xl font-bold text-white shadow-lg">
                 <motion.span
                   initial={{ opacity: 0, scale: 0.6 }}
                   animate={inView ? { opacity: 1, scale: 1 } : {}}
@@ -54,12 +60,25 @@ export default function Team() {
                 >
                   {initials(m.name)}
                 </motion.span>
+                {m.photo && (
+                  <img
+                    src={m.photo}
+                    alt={`Portrait of ${m.name}`}
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none'
+                    }}
+                    className="absolute inset-0 h-full w-full object-cover object-top"
+                  />
+                )}
               </div>
               <h3 className="mt-6 font-display text-xl font-bold text-ink">{m.name}</h3>
               <p className="mt-1 text-sm font-medium text-agri">{m.role}</p>
-              <p className="mt-3 text-xs text-muted">
-                Profile photo and additional details to be added.
-              </p>
+              {!m.photo && (
+                <p className="mt-3 text-xs text-muted">
+                  Profile photo and additional details to be added.
+                </p>
+              )}
             </motion.div>
           ))}
         </div>
