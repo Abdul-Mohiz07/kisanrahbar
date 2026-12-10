@@ -1,5 +1,4 @@
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { motion } from 'framer-motion'
 
 const benefits = [
   'Make agricultural guidance easier to access.',
@@ -10,73 +9,65 @@ const benefits = [
 ]
 
 export default function About() {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.2 })
-
   return (
-    <section id="about" className="relative overflow-hidden bg-cream py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 md:grid-cols-2">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="relative"
-        >
-          <div className="relative overflow-hidden rounded-3xl shadow-2xl">
-            <motion.img
-              initial={{ scale: 1.2 }}
-              animate={inView ? { scale: 1 } : {}}
-              transition={{ duration: 1.2 }}
-              src="https://images.pexels.com/photos/29898780/pexels-photo-29898780.jpeg?auto=compress&cs=tinysrgb&w=900&fit=crop"
-              alt="South Asian farmer in green fields"
-              className="h-[460px] w-full object-cover"
-            />
-          </div>
+    <section id="about" className="relative overflow-hidden bg-cream py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="grid gap-12 md:grid-cols-2 md:gap-16">
           <motion.div
-            animate={{ y: [0, -10, 0] }}
-            transition={{ repeat: Infinity, duration: 4 }}
-            className="absolute -bottom-6 -right-6 hidden rounded-2xl bg-white p-4 shadow-xl md:block"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7 }}
           >
-            <div className="text-xs font-semibold text-muted">Soil pH</div>
-            <div className="font-display text-2xl text-forest">6.8</div>
+            <div className="aspect-[4/5] w-full overflow-hidden bg-forest">
+              <img
+                src="https://images.pexels.com/photos/29898780/pexels-photo-29898780.jpeg?auto=compress&cs=tinysrgb&w=900&fit=crop"
+                alt="South Asian farmer in green fields"
+                className="h-full w-full object-cover"
+              />
+            </div>
           </motion.div>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <span className="text-sm font-semibold uppercase tracking-widest text-agri">
-            About KisanRahbar
-          </span>
-          <h2 className="mt-3 font-display text-4xl font-bold text-ink md:text-5xl">
-            What is KisanRahbar?
-          </h2>
-          <p className="mt-6 text-lg leading-relaxed text-muted">
-            KisanRahbar is an AI-powered agricultural assistance platform designed to make farming
-            knowledge and intelligent decision support more accessible. It combines modern artificial
-            intelligence with agricultural information to help farmers understand their crops, soil
-            conditions and weather, and make better-informed decisions.
-          </p>
-          <ul className="mt-8 space-y-3">
-            {benefits.map((b, i) => (
-              <motion.li
-                key={b}
-                initial={{ opacity: 0, y: 10 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.4 + i * 0.1 }}
-                className="flex items-start gap-3 text-ink"
-              >
-                <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-agri/15 text-agri">
-                  ✓
-                </span>
-                <span>{b}</span>
-              </motion.li>
-            ))}
-          </ul>
-        </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+          >
+            <div className="flex items-center gap-4">
+              <span className="h-px w-10 bg-agri" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-agri">
+                About
+              </span>
+            </div>
+
+            <h2 className="mt-8 font-display text-4xl leading-[1.05] tracking-tight text-ink md:text-5xl">
+              What is KisanRahbar?
+            </h2>
+
+            <p className="mt-6 text-base leading-relaxed text-muted md:text-lg">
+              KisanRahbar is an AI-powered agricultural assistance platform designed to make
+              farming knowledge and intelligent decision support more accessible. It combines
+              modern artificial intelligence with agricultural information to help farmers
+              understand their crops, soil conditions and weather, and make better-informed
+              decisions.
+            </p>
+
+            <ul className="mt-10 border-t border-forest/15">
+              {benefits.map((b, i) => (
+                <li
+                  key={b}
+                  className="flex gap-4 border-b border-forest/15 py-4 text-ink md:gap-6"
+                >
+                  <span className="mt-0.5 w-5 shrink-0 text-[11px] tabular-nums text-muted">
+                    0{i + 1}
+                  </span>
+                  <span className="text-sm leading-relaxed md:text-base">{b}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
       </div>
     </section>
   )
