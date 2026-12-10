@@ -6,7 +6,7 @@ type Person = {
   photo?: string
 }
 
-const role = 'Data Science undergraduates, PAF-IAST'
+const role = 'Data Science Undergraduate, PAF-IAST'
 
 const supervisor: Person = {
   name: 'Dr Ihtisham',
