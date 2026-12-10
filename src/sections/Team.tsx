@@ -8,7 +8,11 @@ type Member = {
 }
 
 const members: Member[] = [
-  { name: 'Abdul Mohiz', role: 'Role to be announced', photo: '/abdul-mohiz.jpg' },
+  {
+    name: 'Abdul Mohiz',
+    role: 'Role to be announced',
+    photo: '/Abdul%20Mohiz%20pic.png',
+  },
   { name: 'Aal e Ali Shah', role: 'Role to be announced' },
   { name: 'Ahmad Huzaifa Malik', role: 'Role to be announced' },
 ]
