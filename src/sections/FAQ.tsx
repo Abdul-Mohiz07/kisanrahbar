@@ -1,35 +1,34 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
 
 const faqs = [
   {
     q: 'What is KisanRahbar?',
-    a: 'KisanRahbar is an AI-powered agricultural assistance platform designed to make farming knowledge and intelligent decision support more accessible to farmers.',
+    a: 'KisanRahbar is an agricultural assistance platform we are building. It aims to make farming knowledge and decision support easier to reach for farmers in Pakistan.',
   },
   {
     q: 'Who can use KisanRahbar?',
-    a: 'Farmers and agricultural stakeholders can use it. The platform is being designed with accessible, Urdu-first experiences in mind.',
+    a: 'Planned for farmers and agricultural workers. The platform is being designed with Urdu-first, low-literacy interfaces in mind.',
   },
   {
     q: 'Can I upload my soil laboratory report?',
-    a: 'Yes. Soil analysis is based on laboratory report uploads and OCR. Ordinary soil photographs cannot measure nutrients.',
+    a: 'This is planned, not live. Soil analysis will use laboratory report uploads and OCR. A normal soil photo cannot measure nutrients.',
   },
   {
     q: 'Can KisanRahbar identify wheat diseases?',
-    a: 'Disease detection is based on farmer-uploaded crop images. It is currently focused on wheat and is under development and validation.',
+    a: 'This is planned, not live. Detection will use farmer-uploaded crop images. It is focused on wheat and is still in development and validation.',
   },
   {
     q: 'Does KisanRahbar support Urdu?',
-    a: 'Yes, the platform aims to provide understandable guidance in Urdu and English.',
+    a: 'This is planned. The platform aims to give guidance in both Urdu and English.',
   },
   {
     q: 'Is KisanRahbar available throughout Pakistan?',
-    a: 'Nationwide agricultural assistance is the broader vision. Initial development and validation are focused on Haripur, KP.',
+    a: 'No. Nationwide coverage is the long-term vision, not current coverage. Initial development and validation focus on Haripur, Khyber Pakhtunkhwa.',
   },
   {
     q: 'How does the AI farming assistant work?',
-    a: 'The assistant explains available information and recommendations. The LLM explains recommendations rather than independently generating unsupported agricultural prescriptions.',
+    a: 'This is planned, not live. The assistant will explain available information and recommendations. It will not invent unsupported agricultural advice.',
   },
 ]
 
@@ -37,48 +36,61 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="bg-cream py-24">
-      <div className="mx-auto max-w-3xl px-6">
-        <div className="text-center">
-          <span className="text-sm font-semibold uppercase tracking-widest text-agri">
-            FAQ
-          </span>
-          <h2 className="mt-3 font-display text-4xl font-bold text-ink md:text-5xl">
-            Frequently Asked Questions
-          </h2>
-        </div>
-        <div className="mt-12 space-y-3">
-          {faqs.map((f, i) => {
-            const isOpen = open === i
-            return (
-              <div
-                key={f.q}
-                className="overflow-hidden rounded-xl border border-forest/10 bg-white shadow-sm"
-              >
-                <button
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-                >
-                  <span className="font-semibold text-ink">{f.q}</span>
-                  <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.25 }}>
-                    <ChevronDown className="h-5 w-5 text-agri" />
-                  </motion.span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+    <section id="faq" className="bg-white py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-agri">
+              FAQ
+            </p>
+            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-ink md:text-4xl">
+              Questions, answered plainly.
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              KisanRahbar is not live yet. The answers below say what is planned and what is
+              not. We do not claim a working product.
+            </p>
+          </div>
+
+          <div className="border-t border-forest/10">
+            {faqs.map((f, i) => {
+              const isOpen = open === i
+              return (
+                <div key={f.q} className="border-b border-forest/10">
+                  <button
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-start justify-between gap-6 py-5 text-left"
+                  >
+                    <span className="font-display text-base font-semibold text-ink">
+                      {f.q}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 text-lg leading-none text-agri"
                     >
-                      <p className="px-5 pb-5 text-muted">{f.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            )
-          })}
+                      {isOpen ? '−' : '+'}
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="overflow-hidden"
+                      >
+                        <p className="max-w-2xl pb-5 pr-10 text-sm leading-relaxed text-muted">
+                          {f.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>
