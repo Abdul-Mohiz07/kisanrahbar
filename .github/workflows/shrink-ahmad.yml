@@ -1,0 +1,30 @@
+name: Shrink Ahmad Huzaifa photo
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  icon:
+    if: ${{ !contains(github.event.head_commit.message, '[skip resize]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build small portrait
+        run: |
+          if ! command -v convert >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          fi
+          convert 'public/team/Ahmad Huzaifa Malik.jpeg' -resize 320x320^ -gravity center -extent 320x320 -strip -quality 82 'public/team/ahmad-huzaifa.jpg'
+          ls -l 'public/team/ahmad-huzaifa.jpg'
+          rm -f 'public/team/Ahmad Huzaifa Malik.jpeg'
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/team/
+          git commit -m "Shrink Ahmad Huzaifa portrait [skip resize]"
+          git push
