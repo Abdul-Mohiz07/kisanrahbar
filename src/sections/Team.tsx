@@ -137,7 +137,7 @@ export default function Team() {
                 className="group border-b border-forest/15"
               >
                 <div className="flex items-center gap-4 py-6 md:gap-8 md:py-8">
-                  <span className="w-5 shrink-0 text-[11px] tabular-nums text-muted md:w-6">
+                  <span className="hidden w-6 shrink-0 text-[11px] tabular-nums text-muted md:block">
                     0{i + 1}
                   </span>
                   <Portrait
