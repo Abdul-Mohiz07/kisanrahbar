@@ -74,6 +74,7 @@ export default function Pakistan() {
                   />
                 </g>
               ))}
+              {/* connection lines */}
               {regions.slice(1).map((r, i) => (
                 <motion.line
                   key={r.name}
@@ -96,8 +97,8 @@ export default function Pakistan() {
             {regions.map((r, i) => (
               <motion.div
                 key={r.name}
-                initial={{ opacity: 0, x: 30 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
+                initial={{ opacity: 0, y: 16 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.3 + i * 0.1 }}
                 className="flex items-start gap-4 rounded-xl border border-forest/10 bg-white p-4 shadow-sm"
               >
