@@ -1,24 +1,8 @@
 import { motion } from 'framer-motion'
+import { useLang } from '../i18n/LanguageContext'
 
-type Person = {
-  name: string
-  role: string
-  photo?: string
-}
-
-const role = 'Data Science Undergraduate, PAF-IAST'
-
-const supervisor: Person = {
-  name: 'Dr Ihtisham',
-  role: 'Project Supervisor',
-  photo: '/team/dr-ihtisham.jpg',
-}
-
-const team: Person[] = [
-  { name: 'Abdul Mohiz', role, photo: '/team/abdul-mohiz.jpg' },
-  { name: 'Aal e Ali Shah', role, photo: '/team/aaleali-shah.jpg' },
-  { name: 'Ahmad Huzaifa Malik', role },
-]
+const photos = ['/team/abdul-mohiz.jpg', '/team/aaleali-shah.jpg', undefined]
+const supervisorPhoto = '/team/dr-ihtisham.jpg'
 
 function initials(name: string) {
   return name
@@ -29,11 +13,13 @@ function initials(name: string) {
 }
 
 function Portrait({
-  person,
+  name,
+  photo,
   size,
   initialText,
 }: {
-  person: Person
+  name: string
+  photo?: string
   size: string
   initialText: string
 }) {
@@ -42,12 +28,12 @@ function Portrait({
       <span
         className={`absolute inset-0 flex items-center justify-center font-display text-white/85 ${initialText}`}
       >
-        {initials(person.name)}
+        {initials(name)}
       </span>
-      {person.photo && (
+      {photo && (
         <img
-          src={person.photo}
-          alt={`Portrait of ${person.name}`}
+          src={photo}
+          alt={name}
           width={320}
           height={320}
           loading="lazy"
@@ -62,6 +48,8 @@ function Portrait({
 }
 
 export default function Team() {
+  const { t } = useLang()
+
   return (
     <section id="team" className="relative bg-white py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
@@ -74,7 +62,7 @@ export default function Team() {
         >
           <span className="h-px w-10 bg-agri" />
           <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-agri">
-            Team
+            {t.team.label}
           </span>
         </motion.div>
 
@@ -85,7 +73,7 @@ export default function Team() {
           transition={{ duration: 0.7, delay: 0.05 }}
           className="mt-8 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight text-ink md:text-6xl"
         >
-          The people behind KisanRahbar.
+          {t.team.title}
         </motion.h2>
 
         <motion.p
@@ -95,8 +83,7 @@ export default function Team() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg"
         >
-          Data Science undergraduates at PAF-IAST, working on KisanRahbar with academic
-          supervision.
+          {t.team.intro}
         </motion.p>
 
         <motion.div
@@ -107,29 +94,32 @@ export default function Team() {
           className="mt-16 border-t border-forest/15 pt-10 md:mt-20 md:pt-12"
         >
           <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted">
-            Supervisor
+            {t.team.supervisorLabel}
           </p>
           <div className="group mt-6 flex items-center gap-6 md:mt-8 md:gap-10">
             <Portrait
-              person={supervisor}
+              name={t.team.supervisorName}
+              photo={supervisorPhoto}
               size="h-24 w-24 md:h-32 md:w-32"
               initialText="text-2xl md:text-3xl"
             />
             <div className="min-w-0">
               <h3 className="font-display text-2xl leading-tight text-ink md:text-4xl">
-                {supervisor.name}
+                {t.team.supervisorName}
               </h3>
-              <p className="mt-2 text-sm text-muted md:text-base">{supervisor.role}</p>
+              <p className="mt-2 text-sm text-muted md:text-base">{t.team.supervisorRole}</p>
             </div>
           </div>
         </motion.div>
 
         <div className="mt-14 md:mt-20">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted">Team</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted">
+            {t.team.teamLabel}
+          </p>
           <ul className="mt-6 border-t border-forest/15">
-            {team.map((person, i) => (
+            {t.team.members.map((name, i) => (
               <motion.li
-                key={person.name}
+                key={name}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
@@ -141,15 +131,16 @@ export default function Team() {
                     0{i + 1}
                   </span>
                   <Portrait
-                    person={person}
+                    name={name}
+                    photo={photos[i]}
                     size="h-16 w-16 md:h-20 md:w-20"
                     initialText="text-base md:text-lg"
                   />
                   <div className="min-w-0">
                     <h3 className="font-display text-xl leading-tight text-ink transition-colors duration-300 group-hover:text-agri md:text-3xl">
-                      {person.name}
+                      {name}
                     </h3>
-                    <p className="mt-1.5 text-xs text-muted md:text-sm">{person.role}</p>
+                    <p className="mt-1.5 text-xs text-muted md:text-sm">{t.team.memberRole}</p>
                   </div>
                 </div>
               </motion.li>
