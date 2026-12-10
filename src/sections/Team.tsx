@@ -8,16 +8,8 @@ type Member = {
 }
 
 const members: Member[] = [
-  {
-    name: 'Abdul Mohiz',
-    role: 'Role to be announced',
-    photo: '/Abdul%20Mohiz%20pic.png',
-  },
-  {
-    name: 'Aal e Ali Shah',
-    role: 'Role to be announced',
-    photo: '/aaleali%20shah%20pfp.png',
-  },
+  { name: 'Abdul Mohiz', role: 'Role to be announced', photo: '/team/abdul-mohiz.jpg' },
+  { name: 'Aal e Ali Shah', role: 'Role to be announced', photo: '/team/aaleali-shah.jpg' },
   { name: 'Ahmad Huzaifa Malik', role: 'Role to be announced' },
 ]
 
@@ -72,6 +64,8 @@ export default function Team() {
                   <img
                     src={m.photo}
                     alt={`Portrait of ${m.name}`}
+                    width={320}
+                    height={320}
                     loading="lazy"
                     onError={(e) => {
                       e.currentTarget.style.display = 'none'
