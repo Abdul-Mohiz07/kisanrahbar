@@ -1,7 +1,6 @@
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { motion } from 'framer-motion'
 
-type Member = {
+type Person = {
   name: string
   role: string
   photo?: string
@@ -9,17 +8,17 @@ type Member = {
 
 const role = 'Data Science undergraduates, PAF-IAST'
 
-const members: Member[] = [
-  { name: 'Abdul Mohiz', role, photo: '/team/abdul-mohiz.jpg' },
-  { name: 'Aal e Ali Shah', role, photo: '/team/aaleali-shah.jpg' },
-  { name: 'Ahmad Huzaifa Malik', role },
-]
-
-const supervisor: Member = {
+const supervisor: Person = {
   name: 'Dr Ihtisham',
   role: 'Supervisor, PAF-IAST',
   photo: '/team/dr-ihtisham.jpg',
 }
+
+const team: Person[] = [
+  { name: 'Abdul Mohiz', role, photo: '/team/abdul-mohiz.jpg' },
+  { name: 'Aal e Ali Shah', role, photo: '/team/aaleali-shah.jpg' },
+  { name: 'Ahmad Huzaifa Malik', role },
+]
 
 function initials(name: string) {
   return name
@@ -29,100 +28,134 @@ function initials(name: string) {
     .join('')
 }
 
-export default function Team() {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.2 })
-
+function Portrait({
+  person,
+  size,
+  initialText,
+}: {
+  person: Person
+  size: string
+  initialText: string
+}) {
   return (
-    <section id="team" className="relative bg-white py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="text-sm font-semibold uppercase tracking-widest text-agri">
+    <div className={`relative shrink-0 overflow-hidden bg-forest ${size}`}>
+      <span
+        className={`absolute inset-0 flex items-center justify-center font-display text-white/85 ${initialText}`}
+      >
+        {initials(person.name)}
+      </span>
+      {person.photo && (
+        <img
+          src={person.photo}
+          alt={`Portrait of ${person.name}`}
+          width={320}
+          height={320}
+          loading="lazy"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none'
+          }}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+      )}
+    </div>
+  )
+}
+
+export default function Team() {
+  return (
+    <section id="team" className="relative bg-white py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.6 }}
+          className="flex items-center gap-4"
+        >
+          <span className="h-px w-10 bg-agri" />
+          <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-agri">
             Team
           </span>
-          <h2 className="mt-3 font-display text-4xl font-bold text-ink md:text-5xl">
-            The Team Behind KisanRahbar
-          </h2>
-          <p className="mt-4 text-muted">
-            Built by passionate Data Science students who believe technology and artificial
-            intelligence can contribute to a smarter agricultural future for Pakistan.
-          </p>
-        </div>
+        </motion.div>
 
-        <div ref={ref} className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {members.map((m, i) => (
-            <motion.div
-              key={m.name}
-              initial={{ opacity: 0, y: 40 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.15, duration: 0.6 }}
-              whileHover={{ y: -8, rotateX: 4, rotateY: -4 }}
-              style={{ transformStyle: 'preserve-3d', perspective: 1000 }}
-              className="group rounded-2xl border border-forest/10 bg-cream p-8 text-center shadow-sm transition hover:shadow-xl"
-            >
-              <div className="relative mx-auto flex h-32 w-32 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-forest to-agri text-3xl font-bold text-white shadow-lg">
-                <motion.span
-                  initial={{ opacity: 0, scale: 0.6 }}
-                  animate={inView ? { opacity: 1, scale: 1 } : {}}
-                  transition={{ delay: 0.4 + i * 0.15 }}
-                >
-                  {initials(m.name)}
-                </motion.span>
-                {m.photo && (
-                  <img
-                    src={m.photo}
-                    alt={`Portrait of ${m.name}`}
-                    width={320}
-                    height={320}
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none'
-                    }}
-                    className="absolute inset-0 h-full w-full object-cover object-top"
-                  />
-                )}
-              </div>
-              <h3 className="mt-6 font-display text-xl font-bold text-ink">{m.name}</h3>
-              <p className="mt-1 text-sm font-medium text-agri">{m.role}</p>
-              {!m.photo && (
-                <p className="mt-3 text-xs text-muted">Photo to be added.</p>
-              )}
-            </motion.div>
-          ))}
-        </div>
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, delay: 0.05 }}
+          className="mt-8 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight text-ink md:text-6xl"
+        >
+          The people behind KisanRahbar.
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg"
+        >
+          Data Science undergraduates at PAF-IAST, working on KisanRahbar with academic
+          supervision.
+        </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="mt-12 flex items-center justify-center gap-6 border-t border-forest/10 pt-10 text-left"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="mt-16 border-t border-forest/15 pt-10 md:mt-20 md:pt-12"
         >
-          <div className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-forest to-agri text-2xl font-bold text-white shadow-lg">
-            <span>{initials(supervisor.name)}</span>
-            {supervisor.photo && (
-              <img
-                src={supervisor.photo}
-                alt={`Portrait of ${supervisor.name}`}
-                width={320}
-                height={320}
-                loading="lazy"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none'
-                }}
-                className="absolute inset-0 h-full w-full object-cover object-top"
-              />
-            )}
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-agri">
-              Supervisor
-            </p>
-            <h3 className="mt-1 font-display text-2xl font-bold text-ink">
-              {supervisor.name}
-            </h3>
-            <p className="mt-1 text-sm text-muted">{supervisor.role}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted">
+            Supervisor
+          </p>
+          <div className="group mt-6 flex items-center gap-6 md:mt-8 md:gap-10">
+            <Portrait
+              person={supervisor}
+              size="h-24 w-24 md:h-32 md:w-32"
+              initialText="text-2xl md:text-3xl"
+            />
+            <div className="min-w-0">
+              <h3 className="font-display text-2xl leading-tight text-ink md:text-4xl">
+                {supervisor.name}
+              </h3>
+              <p className="mt-2 text-sm text-muted md:text-base">{supervisor.role}</p>
+            </div>
           </div>
         </motion.div>
+
+        <div className="mt-14 md:mt-20">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted">Team</p>
+          <ul className="mt-6 border-t border-forest/15">
+            {team.map((person, i) => (
+              <motion.li
+                key={person.name}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.5, delay: 0.05 * i }}
+                className="group border-b border-forest/15"
+              >
+                <div className="flex items-center gap-4 py-6 md:gap-8 md:py-8">
+                  <span className="w-5 shrink-0 text-[11px] tabular-nums text-muted md:w-6">
+                    0{i + 1}
+                  </span>
+                  <Portrait
+                    person={person}
+                    size="h-16 w-16 md:h-20 md:w-20"
+                    initialText="text-base md:text-lg"
+                  />
+                  <div className="min-w-0">
+                    <h3 className="font-display text-xl leading-tight text-ink transition-colors duration-300 group-hover:text-agri md:text-3xl">
+                      {person.name}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-muted md:text-sm">{person.role}</p>
+                  </div>
+                </div>
+              </motion.li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )
