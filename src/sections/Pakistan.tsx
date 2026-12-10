@@ -1,34 +1,32 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { useLang } from '../i18n/LanguageContext'
 
-const regions = [
-  { name: 'Khyber Pakhtunkhwa', x: 34, y: 26, note: 'Initial development focus: Haripur, KP' },
-  { name: 'Punjab', x: 58, y: 46, note: 'Future regional expansion' },
-  { name: 'Sindh', x: 60, y: 74, note: 'Future regional expansion' },
-  { name: 'Balochistan', x: 26, y: 68, note: 'Future regional expansion' },
-  { name: 'Gilgit-Baltistan', x: 46, y: 12, note: 'Future regional expansion' },
+const coords = [
+  { x: 34, y: 26 },
+  { x: 58, y: 46 },
+  { x: 60, y: 74 },
+  { x: 26, y: 68 },
+  { x: 46, y: 12 },
 ]
 
 export default function Pakistan() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.2 })
+  const { t } = useLang()
+  const regions = t.pakistan.regions.map((r, i) => ({ ...r, ...coords[i] }))
 
   return (
     <section id="nationwide" className="relative overflow-hidden bg-cream py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
           <span className="text-sm font-semibold uppercase tracking-widest text-agri">
-            Our Vision
+            {t.pakistan.label}
           </span>
           <h2 className="mt-3 font-display text-4xl font-bold text-ink md:text-5xl">
-            One Vision. Farmers Across Pakistan.
+            {t.pakistan.title}
           </h2>
-          <p className="mt-4 text-muted">
-            Agriculture is different across Pakistan's regions, climates and farming conditions.
-            KisanRahbar aims to make accessible, understandable and locally relevant agricultural
-            assistance available to farmers from Khyber Pakhtunkhwa to Punjab, Sindh, Balochistan
-            and beyond.
-          </p>
+          <p className="mt-4 text-muted">{t.pakistan.body}</p>
         </div>
 
         <div ref={ref} className="mt-12 grid items-center gap-10 md:grid-cols-2">
@@ -74,7 +72,6 @@ export default function Pakistan() {
                   />
                 </g>
               ))}
-              {/* connection lines */}
               {regions.slice(1).map((r, i) => (
                 <motion.line
                   key={r.name}
@@ -109,9 +106,7 @@ export default function Pakistan() {
                 </div>
               </motion.div>
             ))}
-            <p className="pt-2 text-xs text-muted">
-              Regional markers indicate vision and planned expansion, not currently validated coverage.
-            </p>
+            <p className="pt-2 text-xs text-muted">{t.pakistan.note}</p>
           </div>
         </div>
       </div>
